@@ -8,7 +8,7 @@ await page.locator('[data-test="login-submit"]').click();
 
 await expect (page).toHaveURL('https://practicesoftwaretesting.com/account')
 
-await expect (page.locator ('[data-test="page-title"]')).toContainText('My account')
+await expect (page.locator('[data-test="page-title"]')).toContainText('My account')
 
 await expect (page.locator('[data-test="nav-menu"]')).toContainText('Jane Doe')
 });
