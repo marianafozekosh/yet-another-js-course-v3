@@ -17,9 +17,10 @@ Automated end-to-end test built with **Playwright** and **TypeScript** for [Prac
 ```bash
 npm install
 npx playwright install
-
+```
 
 Run only this test file:
 
 ```bash
 npx playwright test Unit-1/Task_1.spec.ts
+```
