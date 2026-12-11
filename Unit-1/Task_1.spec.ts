@@ -1,4 +1,4 @@
-import{expect, test } from '@playwright/test';
+import {expect, test } from '@playwright/test';
 
 test ('Verify login with valid credentials', async ({page}) => {
 await page.goto('https://practicesoftwaretesting.com/auth/login');
