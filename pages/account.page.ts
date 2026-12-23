@@ -8,7 +8,7 @@ export class AccountPage {
  
   constructor(page: Page){
     this.page = page;
-    this.title = this.page.locator('[data-test="page-title"]');
+    this.title = this.page.getByTestId('page-title');
     this.header = new HeaderFragment (this.page);
   }
 }
