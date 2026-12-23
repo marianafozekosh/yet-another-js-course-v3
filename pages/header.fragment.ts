@@ -8,9 +8,8 @@ export class HeaderFragment {
 
   constructor(page: Page){
     this.page = page;
-    this.signInButton = this.page.locator('[data-test="nav-sign-in"]')
-    this.navMenu = this.page.locator('[data-test="nav-menu"]')
-  
+    this.signInButton = this.page.getByTestId('nav-sign-in')
+    this.navMenu = this.page.getByTestId('nav-menu')
   }
 
   async clickSignIn(): Promise<void> {

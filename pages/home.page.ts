@@ -9,11 +9,11 @@ export class HomePage{
     constructor(page: Page){
     this.page = page;
     this.header = new HeaderFragment(this.page);
-    this.product = this.page.locator('[data-test="product-name"]')
+    this.product = this.page.getByTestId('product-name')
   }
 
   async open(): Promise<void> {
-  await this.page.goto("https://practicesoftwaretesting.com");
+  await this.page.goto("/");
 }
 
 async select(name: string): Promise<void> {

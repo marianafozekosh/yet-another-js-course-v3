@@ -11,12 +11,10 @@ export class ProductPage {
  
   constructor(page: Page){
     this.page = page;
-    this.name = this.page.locator('[data-test="product-name"]');
-    this.price = this.page.locator('[data-test="unit-price"]');
-    this.addToCart = this.page.locator('[data-test="add-to-cart"]');
-    this.addToFavorites = this.page.locator('[data-test="add-to-favorites"]');
-
-
+    this.name = this.page.getByTestId('product-name');
+    this.price = this.page.getByTestId('unit-price');
+    this.addToCart = this.page.getByTestId('add-to-cart');
+    this.addToFavorites = this.page.getByTestId('add-to-favorites');
     this.header = new HeaderFragment (this.page);
   }
 }

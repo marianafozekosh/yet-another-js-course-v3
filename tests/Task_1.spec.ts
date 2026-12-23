@@ -14,7 +14,7 @@ test('Verify login with valid credentials', async ({ page }) => {
 
   await loginPage.performLogin('customer@practicesoftwaretesting.com','welcome01');
   
-await expect(page).toHaveURL("https://practicesoftwaretesting.com/account") 
+await expect(page).toHaveURL("/account") 
 await expect(accountPage.title).toContainText('My account');
 await expect(accountPage.header.navMenu).toContainText('Jane Doe');
 });

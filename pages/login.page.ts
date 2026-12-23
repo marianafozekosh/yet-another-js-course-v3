@@ -10,9 +10,9 @@ export class LoginPage {
 
   constructor(page: Page){
     this.page = page;
-    this.emailField = this.page.locator('[data-test="email"]')
-    this.passwordField = this.page.locator('[data-test="password"]')
-    this.submitButton = this.page.locator('[data-test="login-submit"]')
+    this.emailField = this.page.getByTestId('email')
+    this.passwordField = this.page.getByTestId('password')
+    this.submitButton = this.page.getByTestId('login-submit')
     this.header = new HeaderFragment(this.page);
   
   }
@@ -22,5 +22,4 @@ export class LoginPage {
     await this.passwordField.fill(password);
     await this.submitButton.click();
   }
-  
 }
