@@ -1,14 +1,14 @@
-import {expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import path from 'path';
 
-test ('Verify login with valid credentials', async ({page}) => {
-await page.goto('auth/login');
-await page.getByTestId('email').fill('customer@practicesoftwaretesting.com');
-await page.locator('[data-test="password"]').fill('welcome01');
-await page.locator('[data-test="login-submit"]').click();
+const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
-await expect (page).toHaveURL('https://practicesoftwaretesting.com/account')
+test.use({ storageState: authFile });
 
-await expect (page.locator('[data-test="page-title"]')).toContainText('My account')
+test('Verify login with valid credentials', async ({ page }) => {
+  await page.goto('account');
 
-await expect (page.locator('[data-test="nav-menu"]')).toContainText('Jane Doe')
+  await expect(page).toHaveURL('https://practicesoftwaretesting.com/account');
+  await expect(page.locator('[data-test="page-title"]')).toContainText('My account');
+  await expect(page.locator('[data-test="nav-menu"]')).toContainText('Jane Doe');
 });

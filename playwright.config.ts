@@ -35,9 +35,17 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    /* Logs in and saves the session to playwright/.auth/user.json before other tests */
+    {
+      name: 'auth',
+      testMatch: /auth\.login\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
     {
       name: 'chromium',
+      testIgnore: /auth\.login\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
+      dependencies: ['auth'],
     },
 
 
