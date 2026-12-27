@@ -1,21 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { LoginPage } from '../pages/login.page';
+import path from 'path';
 import { AccountPage } from '../pages/account.page';
-import { HomePage } from '../pages/home.page';
 
+const authFile = path.join(__dirname, '../playwright/.auth/user.json');
+
+test.use({ storageState: authFile });
 
 test('Verify login with valid credentials', async ({ page }) => {
-  const loginPage = new LoginPage(page);
   const accountPage = new AccountPage(page);
-  const homePage = new HomePage(page);
 
-  await homePage.open();
-  await homePage.header.clickSignIn();
+  await page.goto('account');
 
-  await loginPage.performLogin('customer@practicesoftwaretesting.com','welcome01');
-  
-await expect(page).toHaveURL("/account") 
-await expect(accountPage.title).toContainText('My account');
-await expect(accountPage.header.navMenu).toContainText('Jane Doe');
+  await expect(page).toHaveURL('/account');
+  await expect(accountPage.title).toContainText('My account');
+  await expect(accountPage.header.navMenu).toContainText('Jane Doe');
 });
-

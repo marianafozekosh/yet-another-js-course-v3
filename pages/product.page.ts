@@ -8,6 +8,9 @@ export class ProductPage {
   price: Locator;
   addToCart: Locator;
   addToFavorites: Locator;
+  alert: Locator;
+  product: Locator;
+  
  
   constructor(page: Page){
     this.page = page;
@@ -15,7 +18,10 @@ export class ProductPage {
     this.price = this.page.getByTestId('unit-price');
     this.addToCart = this.page.getByTestId('add-to-cart');
     this.addToFavorites = this.page.getByTestId('add-to-favorites');
+    this.alert = this.page.getByRole('alert');
     this.header = new HeaderFragment (this.page);
+    this.product = this.page.getByTestId('product-name');
+   
   }
 }
 
